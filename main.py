@@ -34,6 +34,7 @@ def main():
     line = build_line()
     assert 1 <= len(line) <= 140, f"entry length out of range: {len(line)}"
     assert "\n" not in line, "entry must be a single line"
+    assert "  " not in line, "beat joins must not leave double spaces"
     out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(line + "\n", encoding="utf-8")
